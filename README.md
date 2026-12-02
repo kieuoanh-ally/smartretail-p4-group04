@@ -1,4 +1,4 @@
-﻿# SmartRetail - Project 4 (Retail Staff Assistant) - Group 04
+# SmartRetail - Project 4 (Retail Staff Assistant) - Group 04
 
 ## 1. Members
 | Name | GitHub username |
@@ -35,21 +35,28 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 
 ## 6. Task assignment table
 
-| ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
-|----|------|-----------------|----------|----------|-----------|----|
-| T01 | Repo skeleton | .gitignore, pull_request_template.md, README.md | Oanh | Huy | not needed | |
-| T02 | Input Menu (3-5) | loadPromotions() | Huy | Oanh | yes | |
-| T03 | Output (1) | searchProduct(), sortProducts(), findProduct() | Huy | Oanh | yes | |
-| T04 | Input Menu (1-2) | loadProducts(), loadInventory() | An | Tuệ | yes | |
-| T05 | Output (2) | checkInventory(), stockStatus() | An | Tuệ | yes | |
-| T06 | Helper Function Calculator (4) | finalPrice(), bestPromotion(), cartTotal() | Tuệ | Huy | yes | |
-| T07 | Output (3) | checkPromotion() | Tuệ | Huy | yes | |
-| T08 | Output (4) | checkout(), confirm() | Oanh | An | yes | |
-| T09 | Display Menu, Build Switch | showMenu(), toInt(), main() | Oanh | An | yes | |
-| T10 | Slides | docs/slides.pdf | Oanh, Tuệ | An | not needed | |
-| T11 | Architecture | docs/architecture.md | An, Huy | Oanh | not needed | |
-| T12 | Test cases | tests/test_cases.md | Tuệ | An | not needed | |
-| T13 | Demo | | An | Tuệ, Huy | not needed | |
+| ID  | Task                             | Function / file                                                     | Assignee | Reviewer | Flowchart  | PR  |
+| --- | -------------------------------- | ------------------------------------------------------------------- | -------- | -------- | ---------- | --- |
+| T01 | Repo skeleton                    | .gitignore, pull_request_template.md, README.md                     | Oanh     | Huy      | not needed | #1  |
+| T02 | Input Menu (3-5)                 | loadPromotions()                                                    | Huy      | Oanh     | yes        |     |
+| T03 | Output (1)                       | searchProduct(), sortProducts(), findProduct()                      | Huy      | Oanh     | yes        |     |
+| T04 | Input Menu (1-2)                 | loadProducts(), loadInventory()                                     | An       | Tuệ      | yes        |     |
+| T05 | Output (2)                       | checkInventory(), stockStatus()                                     | An       | Tuệ      | yes        |     |
+| T06 | Helper Function Calculator (4)   | finalPrice(), bestPromotion(), cartTotal()                          | Tuệ      | Huy      | yes        |     |
+| T07 | Output (3)                       | checkPromotion()                                                    | Tuệ      | Huy      | yes        |     |
+| T08 | Output (4)                       | checkout(), confirm()                                               | Oanh     | An       | yes        |     |
+| T09 | Convert valid string to interger | toInt()                                                             | Oanh     | An       | yes        |     |
+| T10 | Display Menu                     | showMenu()                                                          | Tuệ      | Huy      | yes        |     |
+| T11 | Slides                           | docs/slides.pdf                                                     | Oanh     | An       | not needed |     |
+| T12 | Architecture                     | docs/architecture.md                                                | An       | Oanh     | not needed |     |
+| T13 | flowchart && pseudocode          | flowchart + pseudocode                                              | Huy      | Oanh     | not needed |     |
+| T14 | Test cases                       | tests/test_cases.md                                                 | Tuệ      | An       | not needed |     |
+| T15 | Demo                             | tests/test_cases.md (write actual test), docs/sildes.pdf            | An       | Tuệ      | not needed |     |
+| T16 | Build main()                     | main()                                                              | Oanh     | An       | yes        |     |
+| T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, TopicRule | An       | Tuệ      | not needed | #1  |
 
 ## 7. AI declaration and references
-<!-- Which tool, for what, which part of the code -->
+T01- Claude
+how to create Repo Skeleton, using git.
+T17- Claude
+how to fill PR template.
