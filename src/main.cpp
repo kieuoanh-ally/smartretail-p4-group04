@@ -66,7 +66,22 @@ string toUpper(const string& str)
     }
     return result;
 }
-
+// =============================================================================
+//  Show menu
+// =============================================================================
+void showMenu(const string& storeId)
+{
+    cout << "\nRETAIL STAFF ASSISTANT - " << storeId << "\n"
+         << "--------------------------------\n"
+         << "1. Search Product\n"
+         << "2. Check Inventory\n"
+         << "3. Check Promotion\n"
+         << "4. Checkout Calculator\n"
+         << "5. Feedback Summary (extension)\n"
+         << "6. Recommend Product (extension)\n"
+         << "0. Exit\n"
+         << "> " << flush;
+}
 // =============================================================================
 // findBestPromotion: find the best promotion for a product given its productId and quantity
 // =============================================================================
@@ -324,6 +339,6 @@ bool confirmAction(const string& question, bool& yes)
 int main()
 {
     
-
+  showMenu( "S001");
     return 0;
 }
