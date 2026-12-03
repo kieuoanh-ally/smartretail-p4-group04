@@ -66,6 +66,7 @@ string toUpper(const string& str)
     }
     return result;
 }
+
 // =============================================================================
 //  Show menu
 // =============================================================================
@@ -82,6 +83,7 @@ void showMenu(const string& storeId)
          << "0. Exit\n"
          << "> " << flush;
 }
+
 // =============================================================================
 // findBestPromotion: find the best promotion for a product given its productId and quantity
 // =============================================================================
@@ -310,7 +312,7 @@ bool containsWholeWord(const string& text, const string& keyword)
 }
 
 // =============================================================================
-// [SHARED] Keyboard input (getline). Returns false on EOF.
+// Keyboard input (getline). Returns false on EOF.
 // =============================================================================
 bool readLine(string& line)
 {
@@ -410,6 +412,15 @@ int getStock(const vector<Inventory>& inventory, const string& storeId, const st
     return inventory[index].stock;
 }
 
+string getStockStatus(int stock)
+{
+    if (stock < 0) return "NO RECORD";
+    if (stock == 0) return "OUT OF STOCK";
+    if (stock <= 2) return "CRITICAL";
+    if (stock <= 5) return "LOW STOCK";
+    return "AVAILABLE";
+}
+
 // =============================================================================
 // skip bad lines with a warning on cerr, never stop.
 // =============================================================================
@@ -420,9 +431,6 @@ void warnLine(const string& fileName, int lineNo, const string& what, const stri
     cerr << ": " << reason << " - line skipped\n";
 }
 
-// =============================================================================
-// Input 1
-// =============================================================================
 bool loadProducts(const string& path, vector<Product>& products)
 {
     ifstream file(path);
@@ -567,6 +575,29 @@ int askProductIndex(const vector<Product>& products, bool& eof)
     int index = findProduct(products, id);
     if (index == -1) cout << "Product '" << id << "' not found.\n";
     return index;
+}
+
+// =============================================================================
+// [KEY 2] Check Inventory
+// =============================================================================
+bool checkInventory(const vector<Product>& products, const vector<Inventory>& inventory, const string& storeId)
+{
+    bool eof = false;
+    int index = askProductIndex(products, eof);
+    if (eof) return false;
+    if (index == -1) return true;
+
+    const Product& p = products[index];
+    int stock = getStock(inventory, storeId, p.id);
+    if (stock < 0)
+    {
+        cout << p.id << " " << p.name << " at " << storeId << ": no inventory record\n";
+    }
+    else
+    {
+        cout << p.id << " " << p.name << " at " << storeId << ": " << stock << " - " << getStockStatus(stock) << "\n";
+    }
+    return true;
 }
 
 int main()
