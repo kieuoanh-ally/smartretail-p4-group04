@@ -321,6 +321,239 @@ bool confirmAction(const string& question, bool& yes)
     return true;
 }
 
+// =============================================================================
+// Product lookup: sort + binary search (case-insensitive)
+// =============================================================================
+// Sort products by id (bubble sort). MUST run after loading, findProduct relies on it.
+void sortProducts(vector<Product>& products)
+{
+    int n = static_cast<int>(products.size());
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = 0; j < n - 1 - i; j++)
+        {
+            if (tolower(products[j].id) > tolower(products[j + 1].id))
+            {
+                Product temp = products[j];
+                products[j] = products[j + 1];
+                products[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// RECURSIVE binary search on the SORTED vector (ids compared in lower-case).
+// Searches products[left..right]; returns the index or -1. (The required recursive function.)
+int binarySearchProduct(const vector<Product>& products, const string& target, int left, int right)
+{
+    if (left > right) return -1;   // base case: empty range -> not found
+
+    int mid = left + (right - left) / 2;
+    string midId = tolower(products[mid].id);
+
+    if (midId == target)
+    {
+        return mid;
+    }
+    if (midId < target)
+    {
+        return binarySearchProduct(products, target, mid + 1, right);   // go right
+    }
+    return binarySearchProduct(products, target, left, mid - 1);        // go left
+}
+
+// Find a product by id (case-insensitive). Returns index or -1. Needs sortProducts() first.
+int findProduct(const vector<Product>& products, const string& productId)
+{
+    return binarySearchProduct(products, tolower(trim(productId)), 0, static_cast<int>(products.size()) - 1);
+}
+
+// Linear search (unsorted vector). Returns index or -1.
+int findInventoryIndex(const vector<Inventory>& inventory, const string& storeId, const string& productId)
+{
+    string storeLower = tolower(storeId);
+    string prodLower = tolower(productId);
+
+    for (size_t i = 0; i < inventory.size(); ++i)
+    {
+        if (tolower(inventory[i].storeId) == storeLower && tolower(inventory[i].productId) == prodLower)
+        {
+            return static_cast<int>(i);
+        }
+    }
+    return -1;
+}
+
+// =============================================================================
+//  Stock, promotions and price (for key 1,2,3,4)
+// Stock of (store, product); -1 when there is NO inventory record.
+// =============================================================================
+int getStock(const vector<Inventory>& inventory, const string& storeId, const string& productId)
+{
+    int index = findInventoryIndex(inventory, storeId, productId);
+    if (index == -1) return -1;
+    return inventory[index].stock;
+}
+
+// =============================================================================
+// skip bad lines with a warning on cerr, never stop.
+// =============================================================================
+void warnLine(const string& fileName, int lineNo, const string& what, const string& reason)
+{
+    cerr << "Warning: " << fileName << " line " << lineNo;
+    if (!what.empty()) cerr << " (" << what << ")";
+    cerr << ": " << reason << " - line skipped\n";
+}
+
+// =============================================================================
+// Input 1
+// =============================================================================
+bool loadProducts(const string& path, vector<Product>& products)
+{
+    ifstream file(path);
+    if (!file.is_open())
+    {
+        cerr << "Error: cannot open file '" << path << "' (missing or unreadable)\n";
+        return false;
+    }
+
+    string line;
+    if (!getline(file, line)) return true;   // empty file
+    int lineNum = 1;
+
+    while (getline(file, line))
+    {
+        lineNum++;
+        if (trim(line).empty()) continue;
+
+        vector<string> cols = splitCSV(line);
+        if (cols.size() != 6)
+        {
+            warnLine("products.csv", lineNum, "", "expected 6 fields but found " + to_string(cols.size()));
+            continue;
+        }
+
+        Product p;
+        p.id = cols[0];
+        p.name = cols[1];
+        p.category = cols[2];
+        p.brand = cols[3];
+
+        if (p.id.empty() || p.name.empty())
+        {
+            warnLine("products.csv", lineNum, p.id, "empty product id or name");
+            continue;
+        }
+        if (!toLongLong(cols[4], p.price) || p.price <= 0)
+        {
+            warnLine("products.csv", lineNum, p.id, "invalid price '" + cols[4] + "'");
+            continue;
+        }
+        if (!toDouble(cols[5], p.rating) || p.rating > 5.0)
+        {
+            warnLine("products.csv", lineNum, p.id, "invalid rating '" + cols[5] + "'");
+            continue;
+        }
+
+        bool duplicate = false;
+        for (size_t i = 0; i < products.size(); i++)
+        {
+            if (tolower(products[i].id) == tolower(p.id))
+            {
+                duplicate = true;
+                break;
+            }
+        }
+        if (duplicate)
+        {
+            warnLine("products.csv", lineNum, p.id, "duplicate product id (first one kept)");
+            continue;
+        }
+
+        products.push_back(p);
+    }
+    sortProducts(products);   // findProduct (binary search) needs this
+    return true;
+}
+
+// =============================================================================
+// Input 2
+// =============================================================================
+bool loadInventory(const string& path, const vector<Product>& products, vector<Inventory>& inventory)
+{
+    ifstream file(path);
+    if (!file.is_open())
+    {
+        cerr << "Error: cannot open file '" << path << "' (missing or unreadable)\n";
+        return false;
+    }
+
+    string line;
+    if (!getline(file, line)) return true;
+    int lineNum = 1;
+
+    while (getline(file, line))
+    {
+        lineNum++;
+        if (trim(line).empty()) continue;
+
+        vector<string> cols = splitCSV(line);
+        if (cols.size() != 3)
+        {
+            warnLine("inventory.csv", lineNum, "", "expected 3 fields but found " + to_string(cols.size()));
+            continue;
+        }
+
+        Inventory inv;
+        inv.storeId = cols[0];
+        inv.productId = cols[1];
+        string what = inv.storeId + "/" + inv.productId;
+
+        if (inv.storeId.empty())
+        {
+            warnLine("inventory.csv", lineNum, what, "empty store id");
+            continue;
+        }
+        if (findProduct(products, inv.productId) == -1)
+        {
+            warnLine("inventory.csv", lineNum, what, "product '" + inv.productId + "' not found");
+            continue;
+        }
+        if (!toInt(cols[2], inv.stock))
+        {
+            warnLine("inventory.csv", lineNum, what, "invalid stock '" + cols[2] + "'");
+            continue;
+        }
+        if (findInventoryIndex(inventory, inv.storeId, inv.productId) != -1)
+        {
+            warnLine("inventory.csv", lineNum, what, "duplicate stock row (first one kept)");
+            continue;
+        }
+
+        inventory.push_back(inv);
+    }
+    return true;
+}
+
+int askProductIndex(const vector<Product>& products, bool& eof)
+{
+    string id;
+    if (!readPrompt("Product ID: ", id))
+    {
+        eof = true;
+        return -1;
+    }
+    id = trim(id);
+    if (id.empty())
+    {
+        cout << "Product ID must not be empty.\n";
+        return -1;
+    }
+    int index = findProduct(products, id);
+    if (index == -1) cout << "Product '" << id << "' not found.\n";
+    return index;
+}
+
 int main()
 {
     
