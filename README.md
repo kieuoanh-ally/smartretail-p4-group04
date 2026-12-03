@@ -46,7 +46,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T07 | Output (3)                       | checkPromotion()                                                    | Tuệ      | Huy      | yes        |                        |
 | T08 | Output (4)                       | checkout(), confirm()                                               | Oanh     | An       | yes        |                        |
 | T09 | Convert valid string to interger | toInt()                                                             | Oanh     | An       | yes        | #8                       |
-| T10 | Display Menu                     | showMenu()                                                          | Tuệ      | Huy      | yes        |                        |
+| T10 | Display Menu                     | showMenu()                                                          | Tuệ      | Huy      | yes        | #9                       |
 | T11 | Slides                           | docs/slides.pdf                                                     | Oanh     | An       | not needed |                        |
 | T12 | Architecture                     | docs/architecture.md                                                | An       | Oanh     | not needed |                        |
 | T13 | flowchart && pseudocode          | flowchart + pseudocode                                              | Huy      | Oanh     | not needed |                        |
