@@ -312,7 +312,7 @@ bool containsWholeWord(const string& text, const string& keyword)
 }
 
 // =============================================================================
-// [SHARED] Keyboard input (getline). Returns false on EOF.
+// Keyboard input (getline). Returns false on EOF.
 // =============================================================================
 bool readLine(string& line)
 {
@@ -339,7 +339,7 @@ bool confirmAction(const string& question, bool& yes)
 }
 
 // =============================================================================
-// [SHARED] Product lookup: sort + binary search (case-insensitive)
+// Product lookup: sort + binary search (case-insensitive)
 // =============================================================================
 // Sort products by id (bubble sort). MUST run after loading, findProduct relies on it.
 void sortProducts(vector<Product>& products)
@@ -402,9 +402,9 @@ int findInventoryIndex(const vector<Inventory>& inventory, const string& storeId
 }
 
 // =============================================================================
-// [SHARED] Stock, promotions and price (keys 1, 2, 3 now; key 4 reuses them)
-// =============================================================================
+//  Stock, promotions and price (for key 1,2,3,4)
 // Stock of (store, product); -1 when there is NO inventory record.
+// =============================================================================
 int getStock(const vector<Inventory>& inventory, const string& storeId, const string& productId)
 {
     int index = findInventoryIndex(inventory, storeId, productId);
@@ -422,7 +422,7 @@ string getStockStatus(int stock)
 }
 
 // =============================================================================
-// [SHARED] CSV loaders: skip bad lines with a warning on cerr, never stop.
+// skip bad lines with a warning on cerr, never stop.
 // =============================================================================
 void warnLine(const string& fileName, int lineNo, const string& what, const string& reason)
 {
