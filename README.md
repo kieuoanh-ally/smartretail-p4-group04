@@ -45,7 +45,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T06 | Helper Function Calculator (4)   | finalPrice(), bestPromotion(), cartTotal()                          | Tuệ      | Huy      | yes        |  #7                      |
 | T07 | Output (3)                       | checkPromotion()                                                    | Tuệ      | Huy      | yes        |                        |
 | T08 | Output (4)                       | checkout(), confirm()                                               | Oanh     | An       | yes        |                        |
-| T09 | Convert valid string to interger | toInt()                                                             | Oanh     | An       | yes        |                        |
+| T09 | Convert valid string to interger | toInt()                                                             | Oanh     | An       | yes        | #8                       |
 | T10 | Display Menu                     | showMenu()                                                          | Tuệ      | Huy      | yes        |                        |
 | T11 | Slides                           | docs/slides.pdf                                                     | Oanh     | An       | not needed |                        |
 | T12 | Architecture                     | docs/architecture.md                                                | An       | Oanh     | not needed |                        |
@@ -56,9 +56,9 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, TopicRule | An       | Oanh     | not needed | #6                     |
 
 ## 7. AI declaration and references
-T01- Claude
+- **T01** - Claude
 how to create Repo Skeleton, using git.
-T17- Claude
+- **T17** - Claude
 how to fill PR template.
-T06 - Claude
+- **T06** - Claude
 how to PR code
