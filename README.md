@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # SmartRetail - Project 4 (Retail Staff Assistant) - Group 04
+=======
+Group 04
+>>>>>>> a13013676347579101c2e542ab8118d5c3f5b0a1
 
 ## 1. Members
 | Name | GitHub username |
@@ -6,7 +10,11 @@
 | Trần Kiều Oanh | kieuoanh-ally |
 | Nguyễn Phước Vĩnh Huy | Jalter0602 |
 | Võ An An | Tiso0229 |
+<<<<<<< HEAD
 | Huỳnh Gia Tuệ | giatue1604 |
+=======
+| Huỳnh Gia Tuệ | giatue1604-dev |
+>>>>>>> a13013676347579101c2e542ab8118d5c3f5b0a1
 
 Lecturer: vvvanthe
 
@@ -37,7 +45,11 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 
 | ID  | Task                             | Function / file                                                     | Assignee | Reviewer | Flowchart  | PR  |
 | --- | -------------------------------- | ------------------------------------------------------------------- | -------- | -------- | ---------- | --- |
+<<<<<<< HEAD
 | T01 | Repo skeleton                    | .gitignore, pull_request_template.md, README.md                     | Oanh     | Huy      | not needed | #1  |
+=======
+| T01 | Repo skeleton                    | .gitignore, pull_request_template.md, README.md                     | Oanh     | Huy      | not needed | #2, #4 (fix), #5 (fix)  |
+>>>>>>> a13013676347579101c2e542ab8118d5c3f5b0a1
 | T02 | Input Menu (3-5)                 | loadPromotions()                                                    | Huy      | Oanh     | yes        |     |
 | T03 | Output (1)                       | searchProduct(), sortProducts(), findProduct()                      | Huy      | Oanh     | yes        |     |
 | T04 | Input Menu (1-2)                 | loadProducts(), loadInventory()                                     | An       | Tuệ      | yes        |     |
@@ -53,7 +65,11 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T14 | Test cases                       | tests/test_cases.md                                                 | Tuệ      | An       | not needed |     |
 | T15 | Demo                             | tests/test_cases.md (write actual test), docs/sildes.pdf            | An       | Tuệ      | not needed |     |
 | T16 | Build main()                     | main()                                                              | Oanh     | An       | yes        |     |
+<<<<<<< HEAD
 | T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, TopicRule | An       | Tuệ      | not needed | #1  |
+=======
+| T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, TopicRule | An       | Tuệ      | not needed | #6  |
+>>>>>>> a13013676347579101c2e542ab8118d5c3f5b0a1
 
 ## 7. AI declaration and references
 T01- Claude
