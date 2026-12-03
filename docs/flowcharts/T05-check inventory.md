@@ -1,6 +1,8 @@
 # T05 - checkInventory(storeId, inventory, products)
 
-Input: storeId (string), inventory (list, each has storeId, productId, quantity, minStock; may be empty), products (list sorted by id). Output: prints the stock status of each product in the store, or a message if the store has no inventory.
+Input: storeId (string), inventory (list, each has storeId, productId, quantity, minStock; may be empty), products (list sorted by id). 
+
+Output: prints the stock status of each product in the store, or a message if the store has no inventory.
 
 ![Flowchart T05](T05_checkInventory.drawio.png)
 
