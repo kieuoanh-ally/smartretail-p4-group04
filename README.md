@@ -39,7 +39,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | --- | -------------------------------- | ------------------------------------------------------------------- | -------- | -------- | ---------- | ---------------------- |
 | T01 | Repo skeleton                    | .gitignore, pull_request_template.md, README.md                     | Oanh     | Huy      | not needed | #2, #4 (fix), #5 (fix) |
 | T02 | Input Menu (3-5)                 | loadPromotions()                                                    | Huy      | Oanh     | yes        |                        |
-| T03 | Output (1)                       | searchProduct(), sortProducts(), findProduct()                      | Huy      | Oanh     | yes        |                        |
+| T03 | Output (1)                       | searchProduct(), sortProducts(), findProduct(), binarySearchProduct()                     | Huy      | Oanh     | yes        |                        |
 | T04 | Input Menu (1-2)                 | loadProducts(), loadInventory()                                     | An       | Tuệ      | yes        |                        |
 | T05 | Output (2)                       | checkInventory(), stockStatus()                                     | An       | Tuệ      | yes        |                        |
 | T06 | Helper Function Calculator (4)   | finalPrice(), bestPromotion(), cartTotal()                          | Tuệ      | Huy      | yes        |  #7                      |
@@ -53,7 +53,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T14 | Test cases                       | tests/test_cases.md                                                 | Tuệ      | An       | not needed |                        |
 | T15 | Demo                             | tests/test_cases.md (write actual test), docs/sildes.pdf            | An       | Tuệ      | not needed |                        |
 | T16 | Build main()                     | main()                                                              | Oanh     | An       | yes        |                        |
-| T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, TopicRule | An       | Tuệ      | not needed | #6                     |
+| T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, TopicRule | An       | Oanh     | not needed | #6                     |
 
 ## 7. AI declaration and references
 T01- Claude
