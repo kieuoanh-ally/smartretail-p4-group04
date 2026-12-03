@@ -37,7 +37,7 @@ struct CartLine
     int productIndex = -1;
     string productId, name;
     int quantity = 0;
-    int promoIndex = -1; // -1 if no promotion applies
+    int promoIndex = -1; 
     long long linePrice = 0;
 };
 
@@ -46,7 +46,7 @@ struct topicRule
     string topic;
     vector<string> keywords;
 };
-// doi sang chu thuong de khong phan biet hoa/thuong
+
 string tolower(const string& str)
 {
     string result = str;
