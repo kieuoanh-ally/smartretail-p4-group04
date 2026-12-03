@@ -42,7 +42,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T03 | Output (1)                       | searchProduct(), sortProducts(), findProduct()                      | Huy      | Oanh     | yes        |                        |
 | T04 | Input Menu (1-2)                 | loadProducts(), loadInventory()                                     | An       | Tuệ      | yes        |                        |
 | T05 | Output (2)                       | checkInventory(), stockStatus()                                     | An       | Tuệ      | yes        |                        |
-| T06 | Helper Function Calculator (4)   | finalPrice(), bestPromotion(), cartTotal()                          | Tuệ      | Huy      | yes        |                        |
+| T06 | Helper Function Calculator (4)   | finalPrice(), bestPromotion(), cartTotal()                          | Tuệ      | Huy      | yes        |  #7                      |
 | T07 | Output (3)                       | checkPromotion()                                                    | Tuệ      | Huy      | yes        |                        |
 | T08 | Output (4)                       | checkout(), confirm()                                               | Oanh     | An       | yes        |                        |
 | T09 | Convert valid string to interger | toInt()                                                             | Oanh     | An       | yes        |                        |
@@ -60,3 +60,5 @@ T01- Claude
 how to create Repo Skeleton, using git.
 T17- Claude
 how to fill PR template.
+T06 - Claude
+how to PR code
