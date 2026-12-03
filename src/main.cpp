@@ -1311,6 +1311,96 @@ bool recommendProduct(const vector<Product>& products,
     return true;
 }
 
+void printProductDetails(const vector<Product>& products, const vector<Inventory>& inventory,
+                         const vector<Promotion>& promotions, const string& storeId, int index)
+{
+    const Product& p = products[index];
+    cout << "Product: " << padRight(p.name, 21) << " (" << p.id << ")\n";
+    cout << "Category: " << p.category << " | Brand: " << p.brand << " | Rating: " << ratingText(p.rating) << "\n";
+    cout << "Price: " << formatMoney(p.price) << " VND\n";
+
+    int stock = getStock(inventory, storeId, p.id);
+    if (stock < 0)
+    {
+        cout << "Stock: no inventory record at " << storeId << "\n";
+    }
+    else
+    {
+        cout << "Stock: " << stock << " - " << getStockStatus(stock) << "\n";
+    }
+
+    // Final price is shown for quantity 1: best promotion that applies to 1 item.
+    int best = findBestPromotion(promotions, p.id, 1);
+    int percent = 0;
+    if (best != -1)
+    {
+        percent = promotions[best].percent;
+        cout << "Promotion: " << promotions[best].promoId << " - " << percent << "% OFF\n";
+    }
+    else
+    {
+        bool hasAny = false;
+        for (size_t i = 0; i < promotions.size(); i++)
+        {
+            if (tolower(promotions[i].productId) == tolower(p.id)) hasAny = true;
+        }
+        if (hasAny)
+            cout << "Promotion: none for quantity 1 (see key 3 for quantity deals)\n";
+        else
+            cout << "Promotion: none\n";
+    }
+    cout << "Final price: " << formatMoney(calculateFinalPrice(p.price, 1, percent)) << " VND\n";
+}
+
+// Returns false only when input ended (EOF).
+bool searchProduct(const vector<Product>& products, const vector<Inventory>& inventory,
+                   const vector<Promotion>& promotions, const string& storeId)
+{
+    string input;
+    if (!readPrompt("Product ID or keyword: ", input)) return false;
+    input = trim(input);
+    if (input.empty())
+    {
+        cout << "Please enter a product ID or a keyword.\n";
+        return true;
+    }
+
+    // 1) exact product id (case-insensitive)
+    int index = findProduct(products, input);
+    if (index != -1)
+    {
+        printProductDetails(products, inventory, promotions, storeId, index);
+        return true;
+    }
+
+    // 2) keyword inside the name (case-insensitive)
+    string keyword = tolower(input);
+    vector<int> matches;
+    for (size_t i = 0; i < products.size(); i++)
+    {
+        if (tolower(products[i].name).find(keyword) != string::npos) matches.push_back(static_cast<int>(i));
+    }
+
+    if (matches.empty())
+    {
+        cout << "No product found for '" << input << "'.\n";
+    }
+    else if (matches.size() == 1)
+    {
+        printProductDetails(products, inventory, promotions, storeId, matches[0]);
+    }
+    else
+    {
+        cout << matches.size() << " products match '" << input << "':\n";
+        for (size_t i = 0; i < matches.size(); i++)
+        {
+            const Product& p = products[matches[i]];
+            cout << "  " << padRight(p.id, 6) << padRight(p.name, 32) << formatMoney(p.price) << " VND\n";
+        }
+    }
+    return true;
+}
+
 int main()
 {
     
