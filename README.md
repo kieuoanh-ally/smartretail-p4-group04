@@ -62,5 +62,7 @@ how to create Repo Skeleton, using git.
 how to fill PR template.
 - **T06** - Claude
 how to PR code
+- **T10** - Claude
+how to fill PR template.
 - **T04** - Claude
 help with function- 'askProductIndex' and 'warnLine'
