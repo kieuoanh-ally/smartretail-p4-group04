@@ -37,19 +37,19 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 
 | ID  | Task                             | Function / file                                                     | Assignee | Reviewer | Flowchart  | PR                     |
 | --- | -------------------------------- | ------------------------------------------------------------------- | -------- | -------- | ---------- | ---------------------- |
-| T01 | Repo skeleton                    | .gitignore, pull_request_template.md, README.md                     | Oanh     | Huy      | not needed | #2, #4 (fix), #5 (fix) |
-| T02 | Input Menu (3-5)                 | loadPromotions()                                                    | Huy      | Oanh     | yes        |                        |
-| T03 | Output (1)                       | searchProduct(), sortProducts(), findProduct()                     | Huy      | Oanh     | yes        |                        |
-| T04 | Input Menu (1-2)                 | loadProducts(), loadInventory(), binarySearchProduct()                                     | An       | Tuệ      | yes        |    #10                    |
-| T05 | Output (2)                       | checkInventory(), stockStatus()                                     | An       | Tuệ      | yes        |        #11                |
+| T01 | Repo skeleton                    | .gitignore, pull_request_template.md, README.md                     | Oanh     | Huy      | not needed | #2, #4 (fix), #5 (fix), #19 (fix) |
+| T02 | Input Menu (3-5)                 | loadPromotions()                                                    | Huy      | Oanh     | yes        |  #16                      |
+| T03 | Output (1)                       | searchProduct(), sortProducts(), findProduct()                     | Huy      | Oanh     | yes        |     #17                   |
+| T04 | Input Menu (1-2)                 | loadProducts(), loadInventory(), binarySearchProduct()                                     | An       | Tuệ      | yes        |    #11                    |
+| T05 | Output (2)                       | checkInventory(), stockStatus()                                     | An       | Tuệ      | yes        |        #12                |
 | T06 | Helper Function Calculator (4)   | finalPrice(), bestPromotion(), cartTotal()                          | Tuệ      | Huy      | yes        |  #7                      |
 | T07 | Output (3)                       | checkPromotion()                                                    | Tuệ      | Huy      | yes        |                        |
 | T08 | Output (4)                       | checkout(), confirm()                                               | Oanh     | An       | yes        |                        |
 | T09 | Convert valid string to interger | toInt()                                                             | Oanh     | An       | yes        | #8                       |
 | T10 | Display Menu                     | showMenu()                                                          | Tuệ      | Oanh      | not needed        |      #9                  |
 | T11 | Slides                           | docs/slides.pdf                                                     | Oanh     | An       | not needed |                        |
-| T12 | Architecture                     | docs/architecture.md                                                | An       | Oanh     | not needed |                        |
-| T13 | flowchart && pseudocode          | flowchart + pseudocode                                              | Huy      | Oanh     | not needed |                        |
+| T12 | Architecture                     | docs/architecture.md                                                | An       | Oanh     | not needed |       #14                 |
+| T13 | flowchart && pseudocode          | flowchart + pseudocode                                              | An     | Oanh     | not needed |                   #18     |
 | T14 | Test cases                       | tests/test_cases.md                                                 | Tuệ      | An       | not needed |                        |
 | T15 | Demo                             | tests/test_cases.md (write actual test), docs/sildes.pdf            | An       | Tuệ      | not needed |                        |
 | T16 | Build main()                     | main()                                                              | Oanh     | An       | yes        |                        |
@@ -68,3 +68,5 @@ how to fill PR template.
 help with function- 'askProductIndex' and 'warnLine'
 - **T05** - Claude
 how to fill PR template.
+- **T12** - Claude
+fixing and helping with architecture.md
