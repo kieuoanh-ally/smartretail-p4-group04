@@ -600,6 +600,717 @@ bool checkInventory(const vector<Product>& products, const vector<Inventory>& in
     return true;
 }
 
+// =============================================================================
+// [T02 - KEY 3] Load Promotions
+// =============================================================================
+bool loadPromotions(const string& path, const vector<Product>& products,
+                    vector<Promotion>& promotions)
+{
+    ifstream file(path);
+    if (!file.is_open())
+    {
+        cerr << "Error: cannot open file '" << path
+             << "' (missing or unreadable)\n";
+        return false;
+    }
+
+    string line;
+    if (!getline(file, line)) return true;
+    int lineNum = 1;
+
+    while (getline(file, line))
+    {
+        lineNum++;
+        if (trim(line).empty()) continue;
+
+        vector<string> cols = splitCSV(line);
+        if (cols.size() != 4)
+        {
+            warnLine("promotions.csv", lineNum, "",
+                     "expected 4 fields but found " + to_string(cols.size()));
+            continue;
+        }
+
+        Promotion promo;
+        promo.promoId = cols[0];
+        promo.productId = cols[1];
+
+        if (promo.promoId.empty())
+        {
+            warnLine("promotions.csv", lineNum, "", "empty promo id");
+            continue;
+        }
+
+        if (findProduct(products, promo.productId) == -1)
+        {
+            warnLine("promotions.csv", lineNum, promo.promoId,
+                     "product '" + promo.productId + "' not found");
+            continue;
+        }
+
+        if (!toInt(cols[2], promo.percent))
+        {
+            if (!cols[2].empty() && cols[2][0] == '-')
+                warnLine("promotions.csv", lineNum, promo.promoId,
+                         "discount " + cols[2] + " is outside 0-100");
+            else
+                warnLine("promotions.csv", lineNum, promo.promoId,
+                         "discount '" + cols[2] + "' is not a number");
+            continue;
+        }
+
+        if (promo.percent > 100)
+        {
+            warnLine("promotions.csv", lineNum, promo.promoId,
+                     "discount " + cols[2] + " is outside 0-100");
+            continue;
+        }
+
+        if (!toInt(cols[3], promo.minQuantity) || promo.minQuantity < 1)
+        {
+            warnLine("promotions.csv", lineNum, promo.promoId,
+                     "invalid min_quantity '" + cols[3] + "'");
+            continue;
+        }
+
+        promotions.push_back(promo);
+    }
+
+    return true;
+}
+
+// =============================================================================
+// [T02 - KEY 5] Validate Timestamp
+// =============================================================================
+bool validTimestamp(const string& t)
+{
+    if (t.size() != 16) return false;
+
+    for (int i = 0; i < 16; i++)
+    {
+        if (i == 4 || i == 7)
+        {
+            if (t[i] != '-') return false;
+        }
+        else if (i == 10)
+        {
+            if (t[i] != ' ') return false;
+        }
+        else if (i == 13)
+        {
+            if (t[i] != ':') return false;
+        }
+        else if (t[i] < '0' || t[i] > '9')
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// =============================================================================
+// [T02 - KEY 5] Load Feedback
+// =============================================================================
+bool loadFeedback(const string& path, const vector<Product>& products,
+                  vector<Feedback>& feedbacks)
+{
+    ifstream file(path);
+    if (!file.is_open())
+    {
+        cerr << "Warning: optional file '" << path
+             << "' is unavailable. Feedback data cannot be loaded.\n";
+        return false;
+    }
+
+    string line;
+    if (!getline(file, line)) return true;
+    int lineNum = 1;
+
+    while (getline(file, line))
+    {
+        lineNum++;
+        if (trim(line).empty()) continue;
+
+        vector<string> cols = splitCSV(line);
+        if (cols.size() != 6)
+        {
+            warnLine("feedback.csv", lineNum, "",
+                     "expected 6 fields but found " + to_string(cols.size()));
+            continue;
+        }
+
+        Feedback fb;
+        fb.feedbackId = cols[0];
+        fb.timestamp = cols[1];
+        fb.storeId = cols[2];
+        fb.productId = cols[3];
+        fb.comment = cols[5];
+
+        if (fb.feedbackId.empty() || fb.storeId.empty())
+        {
+            warnLine("feedback.csv", lineNum, fb.feedbackId,
+                     "empty feedback id or store id");
+            continue;
+        }
+
+        if (!validTimestamp(fb.timestamp))
+        {
+            warnLine("feedback.csv", lineNum, fb.feedbackId,
+                     "invalid timestamp '" + fb.timestamp + "'");
+            continue;
+        }
+
+        if (!toInt(cols[4], fb.npsScore))
+        {
+            if (!cols[4].empty() && cols[4][0] == '-')
+                warnLine("feedback.csv", lineNum, fb.feedbackId,
+                         "NPS score " + cols[4] + " is outside 0-10");
+            else
+                warnLine("feedback.csv", lineNum, fb.feedbackId,
+                         "NPS score '" + cols[4] + "' is not a number");
+            continue;
+        }
+
+        if (fb.npsScore > 10)
+        {
+            warnLine("feedback.csv", lineNum, fb.feedbackId,
+                     "NPS score " + cols[4] + " is outside 0-10");
+            continue;
+        }
+
+        // "-" means feedback about the store itself.
+        if (fb.productId != "-" && findProduct(products, fb.productId) == -1)
+        {
+            warnLine("feedback.csv", lineNum, fb.feedbackId,
+                     "product '" + fb.productId + "' not found");
+            continue;
+        }
+
+        feedbacks.push_back(fb);
+    }
+
+    return true;
+}
+
+// =============================================================================
+// [T02 - KEY 3] Check Promotion
+// =============================================================================
+bool checkPromotion(const vector<Product>& products,
+                    const vector<Promotion>& promotions)
+{
+    bool eof = false;
+    int index = askProductIndex(products, eof);
+
+    if (eof) return false;
+    if (index == -1) return true;
+
+    const Product& p = products[index];
+    int shown = 0;
+
+    for (size_t i = 0; i < promotions.size(); i++)
+    {
+        if (tolower(promotions[i].productId) != tolower(p.id))
+            continue;
+
+        if (shown == 0)
+            cout << "Promotions for " << p.id << " " << p.name << ":\n";
+
+        cout << "  " << promotions[i].promoId
+             << " - " << promotions[i].percent
+             << "% OFF from " << promotions[i].minQuantity
+             << " item(s)\n";
+
+        shown++;
+    }
+
+    if (shown == 0)
+        cout << "No promotions for " << p.id << " " << p.name << ".\n";
+
+    return true;
+}
+
+// =============================================================================
+// [T02 - KEY 4] Print Cart
+// =============================================================================
+void printCart(const vector<CartLine>& cart,
+               const vector<Promotion>& promotions,
+               long long total)
+{
+    cout << "CART\n";
+
+    for (size_t i = 0; i < cart.size(); i++)
+    {
+        const CartLine& line = cart[i];
+
+        cout << line.productId << " "
+             << padRight(line.name, 26)
+             << padRight("x" + to_string(line.quantity), 4)
+             << padLeft(formatMoney(line.linePrice), 12)
+             << " VND";
+
+        if (line.promoIndex != -1)
+        {
+            cout << "  (" << promotions[line.promoIndex].promoId
+                 << " -" << promotions[line.promoIndex].percent << "%)";
+        }
+
+        cout << "\n";
+    }
+
+    cout << "TOTAL: " << formatMoney(total) << " VND\n";
+}
+
+// =============================================================================
+// [T02 - KEY 4] Checkout Calculator
+// =============================================================================
+bool checkoutCalculator(const vector<Product>& products,
+                        vector<Inventory>& inventory,
+                        const vector<Promotion>& promotions,
+                        const string& storeId)
+{
+    vector<CartLine> cart;
+
+    // 1. Read products and quantities.
+    while (true)
+    {
+        string idText;
+
+        if (!readPrompt("Product ID (Enter to finish): ", idText))
+            return false;
+
+        idText = trim(idText);
+        if (idText.empty()) break;
+
+        int index = findProduct(products, idText);
+
+        if (index == -1)
+        {
+            cout << "Product '" << idText << "' not found.\n";
+            continue;
+        }
+
+        const Product& p = products[index];
+
+        string qtyText;
+        if (!readPrompt("Quantity: ", qtyText))
+            return false;
+
+        int quantity = 0;
+
+        if (!toInt(qtyText, quantity) || quantity <= 0)
+        {
+            cout << "Rejected: quantity must be a whole number greater than 0.\n";
+            continue;
+        }
+
+        int stock = getStock(inventory, storeId, p.id);
+
+        if (stock < 0)
+        {
+            cout << "Rejected: " << p.id
+                 << " has no inventory record at " << storeId << ".\n";
+            continue;
+        }
+
+        int left = stock - quantityInCart(cart, p.id);
+
+        if (quantity > left)
+        {
+            cout << "Rejected: only " << left << " left in stock.\n";
+            continue;
+        }
+
+        CartLine line;
+        line.productIndex = index;
+        line.productId = p.id;
+        line.name = p.name;
+        line.quantity = quantity;
+        line.promoIndex = findBestPromotion(promotions, p.id, quantity);
+
+        int percent = 0;
+
+        if (line.promoIndex != -1)
+            percent = promotions[line.promoIndex].percent;
+
+        line.linePrice = calculateFinalPrice(p.price, quantity, percent);
+
+        cart.push_back(line);
+    }
+
+    if (cart.empty())
+    {
+        cout << "Cart is empty. Nothing to sell.\n";
+        return true;
+    }
+
+    // 2. Calculate and print total.
+    long long total = 0;
+
+    for (size_t i = 0; i < cart.size(); i++)
+        total += cart[i].linePrice;
+
+    printCart(cart, promotions, total);
+
+    cout << "Accepted payment: Cash | Card (at the POS terminal) | QR\n";
+
+    // 3. Ask for confirmation.
+    bool yes = false;
+
+    if (!confirmAction("Confirm sale and deduct stock?", yes))
+        return false;
+
+    if (!yes)
+    {
+        cout << "Sale cancelled. Stock unchanged.\n";
+        return true;
+    }
+
+    // 4. Deduct stock.
+    for (size_t i = 0; i < cart.size(); i++)
+    {
+        int row = findInventoryIndex(inventory, storeId, cart[i].productId);
+
+        if (row != -1)
+            inventory[row].stock -= cart[i].quantity;
+    }
+
+    cout << "Stock deducted for " << cart.size()
+         << (cart.size() == 1 ? " line.\n" : " lines.\n");
+
+    return true;
+}
+
+// =============================================================================
+// [T02 - KEY 5] Feedback Topic Rules
+// =============================================================================
+vector<topicRule> buildTopicRules()
+{
+    vector<topicRule> rules;
+
+    rules.push_back({"stockouts", {"het hang", "khong con size"}});
+    rules.push_back({"waiting time", {"doi lau", "xep hang"}});
+    rules.push_back({"lack of staff support", {"nhan vien", "tu van"}});
+    rules.push_back({"prices and promotions", {"khuyen mai", "gia tot"}});
+    rules.push_back({"store environment", {"chat", "sach se", "ban"}});
+    rules.push_back({"checkout", {"thanh toan", "tinh tien"}});
+
+    return rules;
+}
+
+bool matchesTopic(const string& lowerComment, const topicRule& rule)
+{
+    for (size_t k = 0; k < rule.keywords.size(); k++)
+    {
+        if (containsWholeWord(lowerComment, rule.keywords[k]))
+            return true;
+    }
+
+    return false;
+}
+
+// Newer timestamp first, then larger feedback ID.
+bool isNewer(const Feedback& a, const Feedback& b)
+{
+    if (a.timestamp != b.timestamp)
+        return a.timestamp > b.timestamp;
+
+    return a.feedbackId > b.feedbackId;
+}
+
+// Selection sort of feedback indexes, newest first.
+void sortNewestFirst(const vector<Feedback>& feedbacks, vector<int>& order)
+{
+    int n = static_cast<int>(order.size());
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        int best = i;
+
+        for (int j = i + 1; j < n; j++)
+        {
+            if (isNewer(feedbacks[order[j]], feedbacks[order[best]]))
+                best = j;
+        }
+
+        if (best != i)
+        {
+            int temp = order[i];
+            order[i] = order[best];
+            order[best] = temp;
+        }
+    }
+}
+
+// =============================================================================
+// [T02 - KEY 5] Feedback Summary
+// =============================================================================
+bool feedbackSummary(const vector<Product>& products,
+                     const vector<Feedback>& feedbacks,
+                     const string& storeId)
+{
+    bool eof = false;
+    int index = askProductIndex(products, eof);
+
+    if (eof) return false;
+    if (index == -1) return true;
+
+    const string& productId = products[index].id;
+
+    vector<int> order;
+    int sum = 0;
+
+    for (size_t i = 0; i < feedbacks.size(); i++)
+    {
+        if (tolower(feedbacks[i].storeId) == tolower(storeId) &&
+            tolower(feedbacks[i].productId) == tolower(productId))
+        {
+            order.push_back(static_cast<int>(i));
+            sum += feedbacks[i].npsScore;
+        }
+    }
+
+    cout << "FEEDBACK SUMMARY - " << productId << "\n";
+
+    if (order.empty())
+    {
+        cout << "No feedback yet for this product at "
+             << storeId << ".\n";
+        return true;
+    }
+
+    int count = static_cast<int>(order.size());
+
+    cout << count << " feedback | average score "
+         << averageText(sum, count) << "\n";
+
+    sortNewestFirst(feedbacks, order);
+
+    int shown = count < 3 ? count : 3;
+
+    for (int i = 0; i < shown; i++)
+    {
+        const Feedback& fb = feedbacks[order[i]];
+
+        cout << fb.feedbackId << " (" << fb.npsScore << ") "
+             << (fb.comment.empty() ? "(no comment)" : fb.comment)
+             << "\n";
+    }
+
+    // Topic warnings: score <= 6, whole-word keyword.
+    vector<topicRule> rules = buildTopicRules();
+    vector<bool> flagged(rules.size(), false);
+
+    for (int i = 0; i < count; i++)
+    {
+        const Feedback& fb = feedbacks[order[i]];
+
+        if (fb.npsScore > 6) continue;
+
+        string comment = tolower(fb.comment);
+
+        for (size_t t = 0; t < rules.size(); t++)
+        {
+            if (!flagged[t] && matchesTopic(comment, rules[t]))
+                flagged[t] = true;
+        }
+    }
+
+    for (size_t t = 0; t < rules.size(); t++)
+    {
+        if (flagged[t])
+            cout << "Warning: customers have complained about "
+                 << rules[t].topic << ".\n";
+    }
+
+    return true;
+}
+
+// =============================================================================
+// [T02 - KEY 6] Recommendation
+// =============================================================================
+struct Recommendation
+{
+    int productIndex = -1;
+    int score = 0;
+};
+
+int scoreProduct(const Product& p, const string& category,
+                 const string& brand, long long budget)
+{
+    int score = 0;
+
+    if (tolower(p.category) == category)
+        score += 3;
+
+    if (!brand.empty() && tolower(p.brand) == brand)
+        score += 3;
+
+    if (p.rating >= 4.5 - 0.0000001)
+        score += 2;
+
+    if (p.price * 5 <= budget * 4)
+        score += 2;
+
+    return score;
+}
+
+// Higher score, then higher rating, then lower price, then smaller ID.
+bool isBetterRecommendation(const Recommendation& a,
+                            const Recommendation& b,
+                            const vector<Product>& products)
+{
+    if (a.score != b.score)
+        return a.score > b.score;
+
+    const Product& pa = products[a.productIndex];
+    const Product& pb = products[b.productIndex];
+
+    if (pa.rating != pb.rating)
+        return pa.rating > pb.rating;
+
+    if (pa.price != pb.price)
+        return pa.price < pb.price;
+
+    return tolower(pa.id) < tolower(pb.id);
+}
+
+// Selection sort, best recommendation first.
+void sortRecommendations(vector<Recommendation>& list,
+                         const vector<Product>& products)
+{
+    int n = static_cast<int>(list.size());
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        int best = i;
+
+        for (int j = i + 1; j < n; j++)
+        {
+            if (isBetterRecommendation(list[j], list[best], products))
+                best = j;
+        }
+
+        if (best != i)
+        {
+            Recommendation temp = list[i];
+            list[i] = list[best];
+            list[best] = temp;
+        }
+    }
+}
+
+// Returns false only when input ends (EOF).
+bool recommendProduct(const vector<Product>& products,
+                      const vector<Inventory>& inventory,
+                      const string& storeId)
+{
+    string categoryText, brandText, budgetText;
+
+    if (!readPrompt("Category: ", categoryText))
+        return false;
+
+    categoryText = trim(categoryText);
+
+    if (categoryText.empty())
+    {
+        cout << "Category must not be empty.\n";
+        return true;
+    }
+
+    if (!readPrompt("Brand (Enter to skip): ", brandText))
+        return false;
+
+    brandText = trim(brandText);
+
+    if (!readPrompt("Budget (VND): ", budgetText))
+        return false;
+
+    string digits;
+
+    for (size_t i = 0; i < budgetText.size(); i++)
+    {
+        if (budgetText[i] != ',')
+            digits += budgetText[i];
+    }
+
+    long long budget = 0;
+
+    if (!toLongLong(digits, budget) ||
+        budget <= 0 || budget > 1000000000000LL)
+    {
+        cout << "Budget must be a whole number of VND, greater than 0 "
+             << "(up to 1,000,000,000,000).\n";
+        return true;
+    }
+
+    string category = tolower(categoryText);
+    string brand = tolower(brandText);
+
+    vector<Recommendation> candidates;
+    bool categoryExists = false;
+
+    for (size_t i = 0; i < products.size(); i++)
+    {
+        if (tolower(products[i].category) == category)
+            categoryExists = true;
+
+        if (products[i].price > budget)
+            continue;
+
+        Recommendation r;
+        r.productIndex = static_cast<int>(i);
+        r.score = scoreProduct(products[i], category, brand, budget);
+
+        candidates.push_back(r);
+    }
+
+    if (candidates.empty())
+    {
+        cout << "No product within the budget of "
+             << formatMoney(budget) << " VND.\n";
+        return true;
+    }
+
+    sortRecommendations(candidates, products);
+
+    cout << "TOP RECOMMENDATIONS - category '" << categoryText << "', "
+         << (brand.empty() ? string("any brand") : "brand '" + brandText + "'")
+         << ", budget " << formatMoney(budget) << " VND\n";
+
+    if (!categoryExists)
+    {
+        cout << "Note: no product has category '" << categoryText
+             << "'; scores use brand, rating and price only.\n";
+    }
+
+    int shown = static_cast<int>(candidates.size()) < 3
+                    ? static_cast<int>(candidates.size()) : 3;
+
+    for (int i = 0; i < shown; i++)
+    {
+        const Product& p = products[candidates[i].productIndex];
+
+        cout << (i + 1) << ". " << p.id << " "
+             << padRight(p.name, 30)
+             << padLeft(formatMoney(p.price), 12)
+             << " VND  rating " << ratingText(p.rating)
+             << "  score " << candidates[i].score;
+
+        int stock = getStock(inventory, storeId, p.id);
+
+        if (stock == 0)
+            cout << "  [OUT OF STOCK]";
+
+        if (stock < 0)
+            cout << "  [NO STOCK RECORD]";
+
+        cout << "\n";
+    }
+
+    return true;
+}
+
 int main()
 {
     
