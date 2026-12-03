@@ -4,7 +4,7 @@ Input: data_folder (string) and store_id (string, optional, default "S001") from
 
 Output: shows the menu until 0 is chosen or input ends (EOF); calls the function for the chosen option; prints an error for a missing file or an invalid option.
 
-![Flowchart T16](T16-main-menu.png)
+![Flowchart T16](T16-main-menu.drawio.png)
 
 Pseudocode:
 
