@@ -1,10 +1,10 @@
-# T18 - feedback(products, feedbacks, storeId)
+# T02 - feedback(products, feedbacks, storeId)
 
 Input: productId (string, read from the user), storeId (string), products (list sorted by id), feedbacks (list, each has feedbackId, timestamp, storeId, productId, npsScore, comment; may be empty).
 
 Output: prints the number of feedback entries, the average score (1 decimal digit), up to 3 most recent entries and topic warnings; "Not found" if the product does not exist, or "No feedback" if there is none.
 
-![Flowchart T18](T18-feedbackSummary.drawio.png)
+![Flowchart T02](T02-feedbackSummary.drawio.png)
 
 Pseudocode:
  index = askProductIndex(products)
