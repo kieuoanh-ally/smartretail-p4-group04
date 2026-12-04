@@ -85,9 +85,9 @@ void showMenu(const string& storeId)
 }
 
 // =============================================================================
-// findBestPromotion: find the best promotion for a product given its productId and quantity
+// bestPromotion: find the best promotion for a product given its productId and quantity
 // =============================================================================
-int findBestPromotion(const vector<Promotion>& promotions, const string& productId, int quantity)
+int bestPromotion(const vector<Promotion>& promotions, const string& productId, int quantity)
 {
     int bestIdx = -1;
     string prodLower = tolower(productId);
@@ -106,9 +106,9 @@ int findBestPromotion(const vector<Promotion>& promotions, const string& product
 }
 
 // =============================================================================
-// calculateFinalPrice: calculate the final price for a product given its price, quantity, and promotion percent
+// finalPrice: calculate the final price for a product given its price, quantity, and promotion percent
 // =============================================================================
-long long calculateFinalPrice(long long price, int quantity, int percent)
+long long finalPrice(long long price, int quantity, int percent)
 {
     if (quantity <= 0 || price <= 0) return 0;
     if (percent < 0) percent = 0;
@@ -327,7 +327,7 @@ bool readPrompt(const string& prompt, string& answer)
     return readLine(answer);
 }
 
-bool confirmAction(const string& question, bool& yes)
+bool confirm(const string& question, bool& yes)
 {
     yes = false;
     cout << question << " (y/n): " << flush;
@@ -926,14 +926,14 @@ bool checkoutCalculator(const vector<Product>& products,
         line.productId = p.id;
         line.name = p.name;
         line.quantity = quantity;
-        line.promoIndex = findBestPromotion(promotions, p.id, quantity);
+        line.promoIndex = bestPromotion(promotions, p.id, quantity);
 
         int percent = 0;
 
         if (line.promoIndex != -1)
             percent = promotions[line.promoIndex].percent;
 
-        line.linePrice = calculateFinalPrice(p.price, quantity, percent);
+        line.linePrice = finalPrice(p.price, quantity, percent);
 
         cart.push_back(line);
     }
@@ -957,7 +957,7 @@ bool checkoutCalculator(const vector<Product>& products,
     // 3. Ask for confirmation.
     bool yes = false;
 
-    if (!confirmAction("Confirm sale and deduct stock?", yes))
+    if (!confirm("Confirm sale and deduct stock?", yes))
         return false;
 
     if (!yes)
@@ -1330,7 +1330,7 @@ void printProductDetails(const vector<Product>& products, const vector<Inventory
     }
 
     // Final price is shown for quantity 1: best promotion that applies to 1 item.
-    int best = findBestPromotion(promotions, p.id, 1);
+    int best = bestPromotion(promotions, p.id, 1);
     int percent = 0;
     if (best != -1)
     {
@@ -1349,7 +1349,7 @@ void printProductDetails(const vector<Product>& products, const vector<Inventory
         else
             cout << "Promotion: none\n";
     }
-    cout << "Final price: " << formatMoney(calculateFinalPrice(p.price, 1, percent)) << " VND\n";
+    cout << "Final price: " << formatMoney(finalPrice(p.price, 1, percent)) << " VND\n";
 }
 
 // Returns false only when input ended (EOF).
@@ -1401,9 +1401,66 @@ bool searchProduct(const vector<Product>& products, const vector<Inventory>& inv
     return true;
 }
 
-int main()
+int main(int argc, char* argv[])
 {
+    if (argc < 2)
+    {
+        cerr << "Usage: p4 <data_folder> [store_id]   e.g.  p4 data/sample S001\n";
+        return 1;
+    }
+    string folder = argv[1];
+    while (!folder.empty() && (folder[folder.size() - 1] == '/' || folder[folder.size() - 1] == '\\'))
+    {
+        folder.erase(folder.size() - 1);
+    }
+    string storeId = "S001";
+    if (argc >= 3) storeId = toUpper(trim(argv[2]));
+    if (storeId.empty()) storeId = "S001";
+
+    vector<Product> products;
+    vector<Inventory> inventory;
+    vector<Promotion> promotions;
+    vector<Feedback> feedbacks;
+
+    // Mandatory files: report every missing one, then stop with a clear message.
+    bool ok = loadProducts(folder + "/products.csv", products);
+    ok = loadInventory(folder + "/inventory.csv", products, inventory) && ok;
+    ok = loadPromotions(folder + "/promotions.csv", products, promotions) && ok;
+    if (!ok)
+    {
+        cerr << "Cannot start: a required data file is missing in '" << folder << "'.\n";
+        return 1;
+    }
     
-  showMenu( "S001");
+    if (!loadFeedback(folder + "/feedback.csv", products, feedbacks))
+    {
+        cerr << "Warning: key 5 (Feedback Summary) will report no feedback.\n";
+    }
+
+    string line;
+    while (true)
+    {
+        showMenu(storeId);
+        if (!readLine(line)) break;   // EOF: exit cleanly
+        int option;
+        if (!toInt(line, option)) option = -1;
+        bool stillRunning = true;
+        switch (option)
+        {
+            case 1: stillRunning = searchProduct(products, inventory, promotions, storeId); break;
+            case 2: stillRunning = checkInventory(products, inventory, storeId); break;
+            case 3: stillRunning = checkPromotion(products, promotions); break;
+            case 4: stillRunning = checkoutCalculator(products, inventory, promotions, storeId); break;
+            case 5: stillRunning = feedbackSummary(products, feedbacks, storeId); break;
+            case 6: stillRunning = recommendProduct(products, inventory, storeId); break;
+            case 0:
+                cout << "Goodbye.\n";
+                return 0;
+            default:
+                cout << "Invalid option: '" << line << "'\n";
+        }
+        if (!stillRunning) break;   // EOF inside a prompt
+    }
+    cout << "\nEnd of input. Goodbye.\n";
     return 0;
 }
