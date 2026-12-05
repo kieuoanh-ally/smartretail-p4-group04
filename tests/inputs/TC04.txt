@@ -1,0 +1,7 @@
+data/edge/dirty
+S001
+1
+P001
+3
+P001
+0
