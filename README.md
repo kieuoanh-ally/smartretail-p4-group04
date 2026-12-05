@@ -43,7 +43,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T04 | Input Menu (1-2)                 | loadProducts(), loadInventory(), binarySearchProduct()  | An       | Tuệ      | yes        |    #11                    |
 | T05 | Output (2)                       | checkInventory(), stockStatus()                     | An       | Tuệ      | yes        |        #12                |
 | T06 | Calculator with the Finest price (4)   | finalPrice(), bestPromotion(), cartTotal()                          | Tuệ      | Huy      | yes        |  #7                      |
-| T07 | Test case TC01->TC03                    |       tests/test_cases.md              | Tuệ      | Huy      | yes        |                        |
+| T07 | Test case TC01->TC03                    |       tests/test_cases.md              | Tuệ      | An      | yes        |                        |
 | T08 | Test case TC04->TC07                       |          tests/test_cases.md           | Oanh     | An       | yes        |                        |
 | T09 | Convert valid string to interger and ask y/n | toInt(), confirm()                                                             | Oanh     | An       | yes        | #8                       |
 | T10 | Display Menu                     | showMenu()                                                          | Tuệ      | Oanh      | not needed        |      #9                  |
