@@ -1,5 +1,3 @@
-data/sample
-S001
 abc
 9
 1
