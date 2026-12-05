@@ -49,7 +49,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T12 | Architecture                     | docs/architecture.md                                                | An       | Oanh     | not needed |       #14                 |
 | T13 | flowchart && pseudocode          | flowchart + pseudocode                                              | An     | Oanh     | not needed |                   #18     |
 | T14 | Test cases                      | tests/test_cases.md                                                 | Tuệ      | An       | not needed |  #20                      |
-| T15 | Demo                             | tests/test_cases.md (write actual test), docs/sildes.pdf            | An       | Tuệ      | not needed |                        |
+| T15 | Demo                             | tests/test_cases.md (write actual test), docs/sildes.pdf            | An       | Tuệ      | not needed |  #21                      |
 | T16 | Build main()                     | main()                                                              | Oanh     | An       | yes        |                   #19     |
 | T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, TopicRule | An       | Oanh     | not needed | #6                     |
 
@@ -72,3 +72,5 @@ fixing and helping with architecture.md
 help checks the input files (.txt) and test_cases.md
 - **T16** - Claude
 how to open file and switch file with main(int argc, char* argv[]). Understanding main(int argc, char* argv[])
+- **T15** - Claude
+summarizing screenshots of my own terminal output into short text for the Actual column in tests/test_cases.md.
