@@ -1,0 +1,5 @@
+data/sample
+S001
+4
+P001
+1
