@@ -72,4 +72,3 @@ Pseudocode:
         IF stillRunning is false THEN
             PRINT "End of input. Goodbye."
             RETURN 0
-        (otherwise go back to the top of the loop)
