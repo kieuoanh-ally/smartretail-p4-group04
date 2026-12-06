@@ -13,11 +13,11 @@ Pseudocode:
 	SET bestPercent = -1
 	FOR each promotion i in promotions
 		IF promotion[i].productId = productId
-AND quantity >= promotion[i].minQuantity
-AND promotion[i].percent > bestPercent THEN
-		SET best = i
-		SET bestPercent = promotion[i].percent
-END IF
+	AND quantity >= promotion[i].minQuantity
+	AND promotion[i].percent > bestPercent THEN
+			SET best = i
+			SET bestPercent = promotion[i].percent
+		END IF
 	END FOR
 	RETURN best
 
