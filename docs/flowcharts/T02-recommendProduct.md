@@ -39,7 +39,7 @@ Pseudocode:
         IF tolower(products[i].category) = category THEN
             categoryExists = true
         IF products[i].price > budget THEN
-            CONTINUE                      // over budget: excluded
+            CONTINUE                      
         r.productIndex = i
         r.score = scoreProduct(products[i], category, brand, budget)
         ADD r TO candidates
