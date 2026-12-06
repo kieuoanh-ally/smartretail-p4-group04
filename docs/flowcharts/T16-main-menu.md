@@ -12,14 +12,14 @@ Pseudocode:
 
     START main with argc and argv
 
-    IF there are fewer than 2 arguments THEN
+    IF there are fewer than 2 or more than 3 arguments THEN
         PRINT the usage message to the error stream
         RETURN 1
 
     SET folder to the first argument, without any trailing "/" or "\"
     SET storeId to "S001"
 
-    IF there are at least 3 arguments THEN
+    IF equal 3 arguments THEN
         SET storeId to the second argument, trimmed and converted to upper case
         IF storeId is empty THEN
             SET storeId to "S001"
@@ -72,4 +72,3 @@ Pseudocode:
         IF stillRunning is false THEN
             PRINT "End of input. Goodbye."
             RETURN 0
-        (otherwise go back to the top of the loop)

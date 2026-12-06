@@ -7,7 +7,8 @@ Output: prints the number of feedback entries, the average score (1 decimal digi
 ![Flowchart T02](T02-feedbackSummary.drawio.png)
 
 Pseudocode:
- index = askProductIndex(products)
+
+    index = askProductIndex(products)
     IF EOF THEN RETURN false
     IF index = -1 THEN RETURN true
 

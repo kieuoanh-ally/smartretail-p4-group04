@@ -472,7 +472,7 @@ bool loadProducts(const string& path, vector<Product>& products)
             warnLine("products.csv", lineNum, p.id, "invalid price '" + cols[4] + "'");
             continue;
         }
-        if (!toDouble(cols[5], p.rating) || p.rating > 5.0)
+        if (!toDouble(cols[5], p.rating) || p.rating > 5.0 || p.rating < 0.0)
         {
             warnLine("products.csv", lineNum, p.id, "invalid rating '" + cols[5] + "'");
             continue;
@@ -1403,18 +1403,19 @@ bool searchProduct(const vector<Product>& products, const vector<Inventory>& inv
 
 int main(int argc, char* argv[])
 {
-    if (argc < 2)
+    if (argc < 2 || argc > 3)
     {
         cerr << "Usage: p4 <data_folder> [store_id]   e.g.  p4 data/sample S001\n";
         return 1;
     }
+
     string folder = argv[1];
     while (!folder.empty() && (folder[folder.size() - 1] == '/' || folder[folder.size() - 1] == '\\'))
     {
         folder.erase(folder.size() - 1);
     }
     string storeId = "S001";
-    if (argc >= 3) storeId = toUpper(trim(argv[2]));
+    if (argc == 3) storeId = toUpper(trim(argv[2]));
     if (storeId.empty()) storeId = "S001";
 
     vector<Product> products;
