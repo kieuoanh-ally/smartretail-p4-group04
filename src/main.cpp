@@ -202,13 +202,19 @@ bool toLongLong(const string& text, long long& value)
 {
     string trimmed = trim(text);
     if (trimmed.empty()) return false;
-
+    // make MAX_VALUE = 1000000000000000000LL to avoid overflow
+    const long long MAX_VALUE = 1000000000000000000LL;
     long long temp = 0;
+
     for (char c : trimmed)
     {
         if (c < '0' || c > '9') return false;
+        // check for overflow before multiplying and adding
+        int digit = c - '0';
+        if(temp > (MAX_VALUE - digit) /10) return false;
+        
+        // safe to multiply and add
         temp = temp * 10 + (c - '0');
-        if (temp > 1000000000000000000LL) return false;   // arbitrary limit, avoids overflow
     }
     value = temp;
     return true;
