@@ -1,32 +1,48 @@
-MARKDOWN
-# T06 - bestPromotion(productId, quantity, promotions)
+# T06 - helper functions: bestPromotion() and finalPrice()
 
-Input: productId (string), quantity (integer, >= 1), promotions (list, each has productId, minQuantity, percent; may be empty). Output: best = index of the applicable promotion with the highest percent, or -1 (no promotion applies).
+The two functions used together to price one cart line: `bestPromotion` picks the promotion, then `finalPrice` applies its percent. Each one also has its own file: [T06-best-promotion.md](T06-best-promotion.md) and [T06-final-price.md](T06-final-price.md).
 
-![Flowchart T06](T06-best-promotion.drawio.png)
+## bestPromotion(promotions, productId, quantity)
 
-Pseudocode:
-  
-    best = -1
-    bestPercent = -1
-    FOR each promotion i IN promotions
-        IF promotions[i].productId = productId
-           AND quantity >= promotions[i].minQuantity
-           AND promotions[i].percent > bestPercent THEN
-            best = i
-            bestPercent = promotions[i].percent
-    RETURN best
+Input: promotions (list of loaded promotions), productId (string), quantity (integer, > 0).
 
-# T06 - finalPrice(price, quantity, discountPercent)
+Output: index of the promotion with the highest percent for that product (product id compared case-insensitively) with quantity >= minQuantity. On a tie the first one in the list is kept, because the comparison is strictly `>`. Returns -1 if no promotion applies.
 
-Input: price (number, >= 0), quantity (integer, >= 1), discountPercent (number, 0 to 100; 0 = no discount). Output: result = price * quantity after discount (number, >= 0).
-
-![Flowchart T06](T06-final-price.drawio.png)
+![Flowchart T06 - bestPromotion](T06-best-promotion.drawio.png)
 
 Pseudocode:
-    
-    result = price * quantity * (100 - discountPercent) / 100
-    RETURN result
 
+    FUNCTION bestPromotion(promotions, productId, quantity)
+        SET bestIdx = -1
+        SET prodLower = tolower(productId)
+        FOR i = 0 TO promotions.size() - 1
+            IF tolower(promotions[i].productId) = prodLower
+                    AND quantity >= promotions[i].minQuantity THEN
+                IF bestIdx = -1 OR promotions[i].percent > promotions[bestIdx].percent THEN
+                    SET bestIdx = i
+                END IF
+            END IF
+        END FOR
+        RETURN bestIdx
 
-   
+## finalPrice(price, quantity, percent)
+
+Input: price (long long, product price in VND), quantity (int), percent (int, discount of the best promotion; 0 = no promotion).
+
+Output: the line price after discount (long long; integer division rounds down). Returns 0 if quantity or price is not greater than 0. A percent below 0 is treated as 0 and above 100 as 100. The multiplication is not checked for overflow, so price * quantity * (100 - percent) must fit in long long.
+
+![Flowchart T06 - finalPrice](T06-final-price.drawio.png)
+
+Pseudocode:
+
+    FUNCTION finalPrice(price, quantity, percent)
+        IF quantity <= 0 OR price <= 0 THEN
+            RETURN 0
+        END IF
+        IF percent < 0 THEN
+            SET percent = 0
+        END IF
+        IF percent > 100 THEN
+            SET percent = 100
+        END IF
+        RETURN price * quantity * (100 - percent) / 100

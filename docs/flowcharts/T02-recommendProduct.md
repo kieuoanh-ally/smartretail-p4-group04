@@ -1,3 +1,5 @@
+# T02 - recommendProduct(products, inventory, storeId)
+
 Input: products, inventory (vectors), storeId (string).
 
 Output: false if input ends (EOF), true otherwise (menu continues).
