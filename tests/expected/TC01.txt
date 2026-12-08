@@ -1,0 +1,67 @@
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID or keyword: Product: Nike Pegasus 41       (P001)
+Category: Running Shoes | Brand: Nike | Rating: 4.7
+Price: 3,590,000 VND
+Stock: 8 - AVAILABLE
+Promotion: PR001 - 10% OFF
+Final price: 3,231,000 VND
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID (Enter to finish): Quantity: Rejected: only 8 left in stock.
+Product ID (Enter to finish): Quantity: Product ID (Enter to finish): Quantity: Product ID (Enter to finish): Product 'P999' not found.
+Product ID (Enter to finish): CART
+P001 Nike Pegasus 41           x3     9,693,000 VND  (PR001 -10%)
+P005 Nike Revolution 7         x2     3,610,000 VND  (PR003 -5%)
+TOTAL: 13,303,000 VND
+Accepted payment: Cash | Card (at the POS terminal) | QR
+Confirm sale and deduct stock? (y/n): Stock deducted for 2 lines.
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID: P001 Nike Pegasus 41 at S001: 5 - LOW STOCK
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Invalid option: '9'
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Goodbye.

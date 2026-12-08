@@ -1,0 +1,48 @@
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID: P001 Nike Pegasus 41 at S001: 8 - AVAILABLE
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID (Enter to finish): Quantity: Product ID (Enter to finish): CART
+P001 Nike Pegasus 41           x1     3,231,000 VND  (PR001 -10%)
+TOTAL: 3,231,000 VND
+Accepted payment: Cash | Card (at the POS terminal) | QR
+Confirm sale and deduct stock? (y/n): Sale cancelled. Stock unchanged.
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID: P001 Nike Pegasus 41 at S001: 8 - AVAILABLE
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Goodbye.

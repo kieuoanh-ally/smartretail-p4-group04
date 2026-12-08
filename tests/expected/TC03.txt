@@ -1,0 +1,37 @@
+Warning: products.csv line 42 (P041): invalid price '-100000' - line skipped
+Warning: products.csv line 43: expected 6 fields but found 4 - line skipped
+Warning: products.csv line 44 (P005): duplicate product id (first one kept) - line skipped
+Warning: products.csv line 45 (P043): invalid rating '5.6' - line skipped
+Warning: inventory.csv line 122 (S002/P999): product 'P999' not found - line skipped
+Warning: inventory.csv line 123 (S003/P010): invalid stock '-2' - line skipped
+Warning: inventory.csv line 124 (S001/P004): duplicate stock row (first one kept) - line skipped
+Warning: promotions.csv line 14 (PR013): product 'P999' not found - line skipped
+Warning: promotions.csv line 15 (PR014): discount 120 is outside 0-100 - line skipped
+Warning: promotions.csv line 16 (PR015): discount 'abc' is not a number - line skipped
+Warning: feedback.csv line 124 (F123): NPS score 11 is outside 0-10 - line skipped
+Warning: feedback.csv line 125 (F124): NPS score 'abc' is not a number - line skipped
+Warning: feedback.csv line 126 (F125): product 'P999' not found - line skipped
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID (Enter to finish): Quantity: Rejected: quantity must be a whole number greater than 0.
+Product ID (Enter to finish): Quantity: Rejected: only 8 left in stock.
+Product ID (Enter to finish): Cart is empty. Nothing to sell.
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Goodbye.
