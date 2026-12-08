@@ -2,12 +2,12 @@
 
 ## Program tests – P4 Retail Staff Assistant
 
-- Tested on: 5/12/2026
-- Environment: macOS 27.2.1, Apple clang 21.0.0
-- Tested commit: abf1762
+- Tested on: 8/12/2026 (re-run after the fixes in #25, #27, #28; first run on 5/12/2026, macOS, commit abf1762, PR #21)
+- Environment: Windows 11, Git Bash, g++ 16.2.0 (MSYS2 Rev4)
+- Tested commit: 2727fd9
 - Related PR: #21
 - Result: 9/9 runs passed
-- Compilation: no warnings
+- Compilation: `g++ -std=c++17 -Wall -Wextra`, no warnings
 
 ### How to run
 
