@@ -202,13 +202,19 @@ bool toLongLong(const string& text, long long& value)
 {
     string trimmed = trim(text);
     if (trimmed.empty()) return false;
-
+    // make MAX_VALUE = 1000000000000000000LL to avoid overflow
+    const long long MAX_VALUE = 1000000000000000000LL;
     long long temp = 0;
+
     for (char c : trimmed)
     {
         if (c < '0' || c > '9') return false;
+        // check for overflow before multiplying and adding
+        int digit = c - '0';
+        if(temp > (MAX_VALUE - digit) /10) return false;
+        
+        // safe to multiply and add
         temp = temp * 10 + (c - '0');
-        if (temp > 1000000000000000000LL) return false;   // arbitrary limit, avoids overflow
     }
     value = temp;
     return true;
@@ -934,7 +940,6 @@ bool checkoutCalculator(const vector<Product>& products,
             percent = promotions[line.promoIndex].percent;
 
         line.linePrice = finalPrice(p.price, quantity, percent);
-
         cart.push_back(line);
     }
 
@@ -1414,6 +1419,13 @@ int main(int argc, char* argv[])
     {
         folder.erase(folder.size() - 1);
     }
+    // argument contain only slashes (e.g "////") and nothing is left after trimming
+    if (folder.empty())
+    {
+        cerr << "Error: data folder must not be empty.\n";
+        return 1;
+    }
+    
     string storeId = "S001";
     if (argc == 3) storeId = toUpper(trim(argv[2]));
     if (storeId.empty()) storeId = "S001";
