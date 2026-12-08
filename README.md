@@ -24,9 +24,11 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 ```
 
 ## 4. Assumptions and limitations
-- store_id defaults to S001 when not given.
+- store_id defaults to S001 when not given. An empty data folder argument (for example `////`) is rejected with an error.
 - Stock is deducted in memory only; CSV files are never modified.
-- Fields contain no commas and no Vietnamese diacritics.
+- Fields contain no commas, no double quotes and no Vietnamese diacritics; `splitCSV()` does not handle quoted fields with `""`.
+- Numbers are not checked for overflow: prices are assumed to be at most 10^18 VND, and `finalPrice()` and the cart total assume price × quantity × (100 − percent) fits in `long long` (about 9.2 × 10^18). The sample and full data are far below these limits.
+- `validTimestamp()` checks only the `YYYY-MM-DD HH:MM` format, not the range of month, day, hour or minute.
 
 ## 5. What this project does NOT do
 - Does not store card numbers, CVV or any payment data; it only prints accepted payment methods.
@@ -41,8 +43,8 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T02 | Input (3-6), Output (3), Output (4), Press 5 (extension), Press 6 (extension)    | loadPromotions(), checkPromotion(), checkoutCalculator(), feedbackSummary(), recommendProduct()     | Huy      | Oanh     | yes        |  #16                      |
 | T03 | Output (1)                       | searchProduct(), sortProducts(), findProduct()           | Huy      | Oanh     | yes        |     #17                   |
 | T04 | Input Menu (1-2)                 | loadProducts(), loadInventory(), binarySearchProduct()  | An       | Tuệ      | yes        |    #11                    |
-| T05 | Output (2)                       | checkInventory(), stockStatus()                     | An       | Tuệ      | yes        |        #12                |
-| T06 | Calculator with the Finest price (4)   | finalPrice(), bestPromotion(), cartTotal()                          | Tuệ      | Huy      | yes        |  #7             
+| T05 | Output (2)                       | checkInventory(), getStockStatus()                   | An       | Tuệ      | yes        |        #12                |
+| T06 | Calculator with the Finest price (4)   | finalPrice(), bestPromotion()                                       | Tuệ      | Huy      | yes        |  #7, #28 (fix)   |
 | T09 | Convert valid string to interger and ask y/n | toInt(), confirm()                                                             | Oanh     | An       | yes        | #8                       |
 | T10 | Display Menu                     | showMenu()                                                          | Tuệ      | Oanh      | not needed        |      #9                  |
 | T11 | Slides                           | docs/slides.pdf                                                     | Huy     | An       | not needed |                        |
@@ -50,8 +52,8 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T13 | flowchart && pseudocode          | flowchart + pseudocode                                              | An     | Oanh     | not needed |                   #18     |
 | T14 | Test cases                      | tests/test_cases.md                                                 | Tuệ      | An       | not needed |  #20                      |
 | T15 | Demo                             | tests/test_cases.md (write actual test)           | An       | Tuệ      | not needed |  #21                      |
-| T16 | Build main()                     | main()                                                              | Oanh     | An       | yes        |                   #19, #23 (fix)     |
-| T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, TopicRule | An       | Oanh     | not needed | #6                     |
+| T16 | Build main()                     | main()                                                              | Oanh     | An       | yes        |                   #19, #23 (fix), #25 (fix), #27 (fix) |
+| T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, topicRule | An       | Oanh     | not needed | #6                     |
 
 ## 7. AI declaration and references
 | Task | AI tool | Used for |
@@ -66,3 +68,5 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T14 | Claude | help checks the input files (.txt) and test_cases.md |
 | T16 | Claude | how to open file and switch file with main(int argc, char* argv[]). Understanding main(int argc, char* argv[]) |
 | T15 | Claude | summarizing screenshots of my own terminal output into short text for the Actual column in tests/test_cases.md. |
+| T16 | Claude | finding the empty data folder case, the `folder.empty()` check in `main()`, redrawing the T16 flowchart |
+| T06 | Claude | redrawing the `bestPromotion()` / `finalPrice()` flowcharts and rewriting their pseudocode to match the code |
