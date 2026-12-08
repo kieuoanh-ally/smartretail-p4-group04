@@ -1414,6 +1414,13 @@ int main(int argc, char* argv[])
     {
         folder.erase(folder.size() - 1);
     }
+    // argument contain only slashes (e.g "////") and nothing is left after trimming
+    if (folder.empty())
+    {
+        cerr << "Error: data folder must not be empty.\n";
+        return 1;
+    }
+    
     string storeId = "S001";
     if (argc == 3) storeId = toUpper(trim(argv[2]));
     if (storeId.empty()) storeId = "S001";
