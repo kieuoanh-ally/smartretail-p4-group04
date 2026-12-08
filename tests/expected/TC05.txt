@@ -1,0 +1,44 @@
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID or keyword: No product found for 'P001'.
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID: Product 'P001' not found.
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID: Product 'P001' not found.
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Goodbye.

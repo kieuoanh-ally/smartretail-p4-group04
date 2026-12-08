@@ -1,0 +1,45 @@
+Warning: products.csv line 3 (P002): invalid price '' - line skipped
+Warning: products.csv line 4 (P003): invalid price '-5' - line skipped
+Warning: inventory.csv line 2 (S001/P001): invalid stock '-1' - line skipped
+Warning: inventory.csv line 3 (S001/P002): product 'P002' not found - line skipped
+Warning: promotions.csv line 2 (PR001): discount -10 is outside 0-100 - line skipped
+Warning: promotions.csv line 3 (PR002): invalid min_quantity '0' - line skipped
+Warning: feedback.csv line 2 (F001): NPS score -1 is outside 0-10 - line skipped
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID or keyword: Product: Nike Pegasus 41       (P001)
+Category: Running Shoes | Brand: Nike | Rating: 4.7
+Price: 3,590,000 VND
+Stock: 4 - LOW STOCK
+Promotion: none
+Final price: 3,590,000 VND
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID: No promotions for P001 Nike Pegasus 41.
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Goodbye.

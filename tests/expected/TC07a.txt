@@ -1,0 +1,12 @@
+
+RETAIL STAFF ASSISTANT - S001
+--------------------------------
+1. Search Product
+2. Check Inventory
+3. Check Promotion
+4. Checkout Calculator
+5. Feedback Summary (extension)
+6. Recommend Product (extension)
+0. Exit
+> Product ID (Enter to finish): Quantity: Product ID (Enter to finish): 
+End of input. Goodbye.
