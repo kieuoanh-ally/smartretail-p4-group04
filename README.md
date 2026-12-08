@@ -23,6 +23,11 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 ./bin/p4 data/sample S001
 ```
 
+Run all test cases (TC01–TC07) and compare with `tests/expected/`:
+```bash
+bash tests/run_tests.sh
+```
+
 ## 4. Assumptions and limitations
 - store_id defaults to S001 when not given. An empty data folder argument (for example `////`) is rejected with an error.
 - Stock is deducted in memory only; CSV files are never modified.
@@ -47,11 +52,11 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T06 | Calculator with the Finest price (4)   | finalPrice(), bestPromotion()                                       | Tuệ      | Huy      | yes        |  #7, #28 (fix)   |
 | T09 | Convert valid string to interger and ask y/n | toInt(), confirm()                                                             | Oanh     | An       | yes        | #8                       |
 | T10 | Display Menu                     | showMenu()                                                          | Tuệ      | Oanh      | not needed        |      #9                  |
-| T11 | Slides                           | docs/slides.pdf                                                     | Huy     | An       | not needed |                        |
+| T11 | Slides                           | docs/slides.pdf                                                     | Huy     | An       | not needed | #32                    |
 | T12 | Architecture                     | docs/architecture.md                                                | An       | Oanh     | not needed |       #14                 |
 | T13 | flowchart && pseudocode          | flowchart + pseudocode                                              | An     | Oanh     | not needed |                   #18     |
-| T14 | Test cases                      | tests/test_cases.md                                                 | Tuệ      | An       | not needed |  #20                      |
-| T15 | Demo                             | tests/test_cases.md (write actual test)           | An       | Tuệ      | not needed |  #21                      |
+| T14 | Test cases                      | tests/test_cases.md, tests/expected/, tests/run_tests.sh             | Tuệ      | An       | not needed |  #20, #33                 |
+| T15 | Demo                             | tests/test_cases.md (write actual test)           | An       | Tuệ      | not needed |  #21, #31 (fix)           |
 | T16 | Build main()                     | main()                                                              | Oanh     | An       | yes        |                   #19, #23 (fix), #25 (fix), #27 (fix) |
 | T17 | Struct                           | struct Product, Inventory, Promotion, Feedback, CartLine, topicRule | An       | Oanh     | not needed | #6                     |
 
@@ -70,3 +75,6 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p4
 | T15 | Claude | summarizing screenshots of my own terminal output into short text for the Actual column in tests/test_cases.md. |
 | T16 | Claude | finding the empty data folder case, the `folder.empty()` check in `main()`, redrawing the T16 flowchart |
 | T06 | Claude | redrawing the `bestPromotion()` / `finalPrice()` flowcharts and rewriting their pseudocode to match the code |
+| T11 | Claude | reviewing the slides against the code and the brief; patching the PDF (new T16 flowchart, function names, test note, limitations) |
+| T14 | Claude | writing `tests/run_tests.sh` to compare each test case with `tests/expected/` |
+| T15 | Claude | commands to re-run all test cases and check the output against `tests/test_cases.md` (#31) |
