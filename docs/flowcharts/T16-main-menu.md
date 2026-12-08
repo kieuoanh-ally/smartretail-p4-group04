@@ -8,8 +8,6 @@ Output: shows the menu until 0 is chosen or input ends (EOF); calls the function
 
 Pseudocode:
 
-   Pseudocode:
-
     START main with argc and argv
 
     IF there are fewer than 2 or more than 3 arguments THEN
@@ -17,12 +15,15 @@ Pseudocode:
         RETURN 1
 
     SET folder to the first argument, without any trailing "/" or "\"
-    SET storeId to "S001"
+    IF folder is empty THEN
+        PRINT "Error: data folder must not be empty." to the error stream
+        RETURN 1
 
-    IF equal 3 arguments THEN
+    SET storeId to "S001"
+    IF there are exactly 3 arguments THEN
         SET storeId to the second argument, trimmed and converted to upper case
-        IF storeId is empty THEN
-            SET storeId to "S001"
+    IF storeId is empty THEN
+        SET storeId to "S001"
 
     LOAD the products file from the folder into products
     LOAD the inventory file from the folder into inventory
